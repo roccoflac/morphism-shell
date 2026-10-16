@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls
 import Quickshell
 import "../../services"
 import "../../"
@@ -141,7 +142,7 @@ Rectangle {
             Rectangle {
                 id: outputCard
                 Layout.fillWidth: true
-                Layout.preferredHeight: 100
+                Layout.preferredHeight: outputColumn.implicitHeight + Config.space150
                 border { width: 1; color: ThemeService.mdSubtleOutlineVariant }
                 radius: Config.radiusLg
                 color: ThemeService.mdSurfaceContainer
@@ -190,6 +191,29 @@ Rectangle {
                         }
                     }
 
+                    Slider {
+                        id: outputSlider
+                        Layout.fillWidth: true
+                        implicitHeight: 26
+
+                        background: Rectangle {
+                            x: outputSlider.leftPadding
+                            y: outputSlider.topPadding
+                            width: outputSlider.availableWidth
+                            height: outputSlider.availableHeight
+                            radius: Config.radiusSm
+                            color: ThemeService.mdSurfaceContainerHighest
+
+                            Rectangle {
+                                width: outputSlider.visualPosition * parent.width
+                                height: parent.height
+                                radius: parent.radius
+                                color: ThemeService.mdPrimary
+                            }
+                        }
+
+                        handle: null
+                    }
                     Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
