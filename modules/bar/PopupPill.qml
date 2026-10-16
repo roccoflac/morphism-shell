@@ -1,7 +1,8 @@
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Controls
+import QtQuick.Layouts
 import Quickshell
+import Quickshell.Services.Pipewire
 import "../../services"
 import "../../"
 
@@ -114,7 +115,12 @@ Rectangle {
     Item {
         id: audioState
 
-        property bool outputMuted: false
+        readonly property bool outputMuted: Pipewire.defaultAudioSink?.audio?.muted ?? false
+        readonly property real volume: Pipewire.defaultAudioSink?.audio?.volume ?? 0.0
+
+        PwObjectTracker {
+            objects: [Pipewire.defaultAudioSink]
+        }
 
         anchors.fill: parent
         anchors.margins: Config.space200
@@ -146,6 +152,7 @@ Rectangle {
                 border { width: 1; color: ThemeService.mdSubtleOutlineVariant }
                 radius: Config.radiusLg
                 color: ThemeService.mdSurfaceContainer
+                // clip: true
 
                 ColumnLayout {
                     id: outputColumn
@@ -156,8 +163,10 @@ Rectangle {
                     RowLayout {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
+                        spacing: Config.space150
 
                         Rectangle {
+                            id: muteButton
                             Layout.preferredWidth: 40
                             Layout.preferredHeight: Layout.preferredWidth
                             // going to switch to error coloring but i need to clean this up
@@ -178,23 +187,113 @@ Rectangle {
                             HoverHandler { id: muteButtonHovered }
                             TapHandler {
                                 id: muteButtonPressed
-                                onTapped: audioState.outputMuted = !audioState.outputMuted
+                                onTapped: {
+                                    if (Pipewire.defaultAudioSink?.audio) {
+                                        Pipewire.defaultAudioSink.audio.muted = !Pipewire.defaultAudioSink.audio.muted;
+                                    }
+                                }
                             }
 
                             Text {
                                 id: notiIcon
                                 anchors.centerIn: parent
-                                text: "\udb81\udd7e"
+                                text: audioState.outputMuted ? "\udb81\udd81" : "\udb81\udd7e"
                                 font { pixelSize: Config.type2xl }
                                 color: ThemeService.mdPrimary
                             }
                         }
+
+                        Column {
+                            Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignVCenter
+                            spacing: Config.space50
+
+                            Text {
+                                text: "Output"
+                                color: ThemeService.mdOnSurface
+
+                                font {
+                                    family: Config.fontFamily2
+                                    pixelSize: Config.typeLg
+                                    weight: 500
+                                }
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: Pipewire.defaultAudioSink?.description ?? "No output device"
+                                color: ThemeService.mdOnSurfaceVariant
+
+                                font {
+                                    family: Config.fontFamily2
+                                    pixelSize: Config.typeMd
+                                }
+                                elide: Text.ElideRight
+                            }
+                        }
+
+                        Text {
+                            text: Math.round(audioState.volume * 100) + "%"
+                            color: ThemeService.mdOnSurface
+                            // Layout.alignment: Qt.AlignTop | Qt.AlignRight
+                            Layout.margins: 2
+
+                            font {
+                                family: Config.fontFamily2
+                                pixelSize: Config.typeLg
+                                weight: 500
+                            }
+                        }
+                        Rectangle {
+                            id: expandButton
+                            Layout.preferredWidth: 25
+                            Layout.preferredHeight: Layout.preferredWidth
+                            color: chevronHover.hovered
+                                            ? Qt.tint(ThemeService.mdSurfaceContainerHighest, Qt.alpha(ThemeService.mdPrimary, 0.08))
+                                            : ThemeService.mdSurfaceContainerHighest
+                            radius: Config.radiusLg
+                            scale: muteButtonPressed.pressed ? 0.96 : 1.0
+
+                            Behavior on scale {
+                                NumberAnimation { duration: Config.animFast; easing.type: Config.easeEnter }
+                            }
+                            Behavior on color {
+                                ColorAnimation { duration: Config.animNormal; easing.type: Config.easeEnter }
+                            }
+
+                            HoverHandler { id: chevronHover}
+                            TapHandler {
+                                id: chevronPress
+                            }
+
+                            Text {
+                                text: "\uf078"
+                                font.pixelSize: Config.typeLg
+                                font.family: Config.fontFamily2
+                                color: ThemeService.mdPrimary
+                                rotation: root.expanded ? 180 : 0
+
+                                anchors.centerIn: parent
+                                Behavior on rotation { NumberAnimation { duration: Config.animSlow; easing.type: Config.easeEnter } }
+                            }
+                        }
+
                     }
 
                     Slider {
                         id: outputSlider
                         Layout.fillWidth: true
                         implicitHeight: 26
+
+                        value: audioState.volume
+                        from: 0.0
+                        to: 1.5
+
+                        onMoved: {
+                            if (Pipewire.defaultAudioSink?.audio) {
+                                Pipewire.defaultAudioSink.audio.volume = value;
+                            }
+                        }
 
                         background: Rectangle {
                             x: outputSlider.leftPadding

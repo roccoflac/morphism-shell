@@ -41,8 +41,6 @@ ScrollView {
                     anchors {
                         fill: parent
                         margins: Config.space150
-                        // leftMargin: Config.space150
-                        // rightMargin: Config.space150
                     }
                     spacing: Config.space100
 
