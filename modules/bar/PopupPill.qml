@@ -148,7 +148,8 @@ Rectangle {
             Rectangle {
                 id: outputCard
                 Layout.fillWidth: true
-                Layout.preferredHeight: outputColumn.implicitHeight + Config.space150
+                Layout.alignment: Qt.AlignTop
+                implicitHeight: outputColumn.implicitHeight + Config.space150
                 border { width: 1; color: ThemeService.mdSubtleOutlineVariant }
                 radius: Config.radiusLg
                 color: ThemeService.mdSurfaceContainer
@@ -162,7 +163,7 @@ Rectangle {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Layout.fillHeight: true
+                        // Layout.fillHeight: true
                         spacing: Config.space150
 
                         Rectangle {
@@ -203,21 +204,74 @@ Rectangle {
                             }
                         }
 
-                        Column {
+                        ColumnLayout {
                             Layout.fillWidth: true
                             Layout.alignment: Qt.AlignVCenter
                             spacing: Config.space50
 
-                            Text {
-                                text: "Output"
-                                color: ThemeService.mdOnSurface
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: Config.space150
 
-                                font {
-                                    family: Config.fontFamily2
-                                    pixelSize: Config.typeLg
-                                    weight: 500
+                                Text {
+                                    text: "Output"
+                                    color: ThemeService.mdOnSurface
+
+                                    font {
+                                        family: Config.fontFamily2
+                                        pixelSize: Config.typeLg
+                                        weight: 500
+                                    }
+                                }
+
+                                Item { Layout.fillWidth: true }
+
+                                Text {
+                                    text: Math.round(audioState.volume * 100) + "%"
+                                    color: ThemeService.mdOnSurface
+                                    // Layout.alignment: Qt.AlignTop | Qt.AlignRight
+                                    // Layout.margins: 2
+
+                                    font {
+                                        family: Config.fontFamily2
+                                        pixelSize: Config.typeLg
+                                        weight: 500
+                                    }
+                                }
+                                Rectangle {
+                                    id: expandButton
+                                    Layout.preferredWidth: 25
+                                    Layout.preferredHeight: Layout.preferredWidth
+                                    color: chevronPress.pressed ? Qt.alpha(ThemeService.mdPrimary, 0.10) : (chevronHover.hovered ? Qt.alpha(ThemeService.mdPrimary, 0.08) : "transparent")
+
+                                    radius: Config.radiusLg
+                                    scale: muteButtonPressed.pressed ? 0.96 : 1.0
+
+                                    Behavior on scale {
+                                        NumberAnimation { duration: Config.animFast; easing.type: Config.easeEnter }
+                                    }
+                                    Behavior on color {
+                                        ColorAnimation { duration: Config.animNormal; easing.type: Config.easeEnter }
+                                    }
+
+                                    HoverHandler { id: chevronHover}
+                                    TapHandler {
+                                        id: chevronPress
+                                    }
+
+                                    Text {
+                                        text: "\uf078"
+                                        font.pixelSize: Config.typeLg
+                                        font.family: Config.fontFamily2
+                                        color: ThemeService.mdPrimary
+                                        rotation: root.expanded ? 180 : 0
+
+                                        anchors.centerIn: parent
+                                        Behavior on rotation { NumberAnimation { duration: Config.animSlow; easing.type: Config.easeEnter } }
+                                    }
                                 }
                             }
+
 
                             Text {
                                 Layout.fillWidth: true
@@ -229,52 +283,6 @@ Rectangle {
                                     pixelSize: Config.typeMd
                                 }
                                 elide: Text.ElideRight
-                            }
-                        }
-
-                        Text {
-                            text: Math.round(audioState.volume * 100) + "%"
-                            color: ThemeService.mdOnSurface
-                            // Layout.alignment: Qt.AlignTop | Qt.AlignRight
-                            Layout.margins: 2
-
-                            font {
-                                family: Config.fontFamily2
-                                pixelSize: Config.typeLg
-                                weight: 500
-                            }
-                        }
-                        Rectangle {
-                            id: expandButton
-                            Layout.preferredWidth: 25
-                            Layout.preferredHeight: Layout.preferredWidth
-                            color: chevronHover.hovered
-                                            ? Qt.tint(ThemeService.mdSurfaceContainerHighest, Qt.alpha(ThemeService.mdPrimary, 0.08))
-                                            : ThemeService.mdSurfaceContainerHighest
-                            radius: Config.radiusLg
-                            scale: muteButtonPressed.pressed ? 0.96 : 1.0
-
-                            Behavior on scale {
-                                NumberAnimation { duration: Config.animFast; easing.type: Config.easeEnter }
-                            }
-                            Behavior on color {
-                                ColorAnimation { duration: Config.animNormal; easing.type: Config.easeEnter }
-                            }
-
-                            HoverHandler { id: chevronHover}
-                            TapHandler {
-                                id: chevronPress
-                            }
-
-                            Text {
-                                text: "\uf078"
-                                font.pixelSize: Config.typeLg
-                                font.family: Config.fontFamily2
-                                color: ThemeService.mdPrimary
-                                rotation: root.expanded ? 180 : 0
-
-                                anchors.centerIn: parent
-                                Behavior on rotation { NumberAnimation { duration: Config.animSlow; easing.type: Config.easeEnter } }
                             }
                         }
 
