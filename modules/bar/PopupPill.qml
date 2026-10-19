@@ -229,8 +229,6 @@ Rectangle {
                                 Text {
                                     text: Math.round(audioState.volume * 100) + "%"
                                     color: ThemeService.mdOnSurface
-                                    // Layout.alignment: Qt.AlignTop | Qt.AlignRight
-                                    // Layout.margins: 2
 
                                     font {
                                         family: Config.fontFamily2
