@@ -23,7 +23,10 @@ ScrollView {
                 width: parent.width
                 height: notificationCardColumn.implicitHeight + (Config.space150 * 2)
                 radius: Config.radiusLg
-                border { width: 1; color: ThemeService.mdSubtleOutlineVariant }
+                border {
+                    width: 1
+                    color: ThemeService.mdSubtleOutlineVariant
+                }
                 color: ThemeService.mdSurfaceContainerLow
 
                 // thing
@@ -48,7 +51,10 @@ ScrollView {
                         id: notiSummary
                         width: parent.width
                         text: modelData ? modelData.summary : "No Title"
-                        font { pixelSize: Config.typeLg; family: Config.fontFamily2 }
+                        font {
+                            pixelSize: Config.typeLg
+                            family: Config.fontFamily2
+                        }
                         color: ThemeService.mdOnSurface
                         elide: Text.ElideRight
                     }
@@ -57,7 +63,10 @@ ScrollView {
                         id: notiBody
                         width: parent.width // this is the max width it can be
                         text: modelData ? modelData.body : ""
-                        font { pixelSize: Config.typeMd; family: Config.fontFamily2 }
+                        font {
+                            pixelSize: Config.typeMd
+                            family: Config.fontFamily2
+                        }
                         color: ThemeService.mdOnSurfaceVariant
                         wrapMode: Text.WordWrap
                         // textFormat: Text.RichText

@@ -21,36 +21,53 @@ Rectangle {
     width: batteryExpanded ? expandedWidth : collapsedWidth
     height: batteryExpanded ? expandedHeight : collapsedHeight
     radius: batteryExpanded ? Config.radiusLg : Config.barHeight / 2
-    color: batteryHover.hovered
-           ? Qt.tint(ThemeService.mdSurface, Qt.alpha(ThemeService.mdOnSurface, 0.08))
-           : ThemeService.mdSurface
+    color: batteryHover.hovered ? Qt.tint(ThemeService.mdSurface, Qt.alpha(ThemeService.mdOnSurface, 0.08)) : ThemeService.mdSurface
     clip: true
 
     Behavior on width {
-        NumberAnimation { duration: Config.animSlow; easing.type: Config.easeEnter }
+        NumberAnimation {
+            duration: Config.animSlow
+            easing.type: Config.easeEnter
+        }
     }
     Behavior on height {
-        NumberAnimation { duration: Config.animSlow; easing.type: Config.easeEnter }
+        NumberAnimation {
+            duration: Config.animSlow
+            easing.type: Config.easeEnter
+        }
     }
     Behavior on radius {
-        NumberAnimation { duration: Config.animSlow; easing.type: Config.easeEnter }
+        NumberAnimation {
+            duration: Config.animSlow
+            easing.type: Config.easeEnter
+        }
     }
     Behavior on color {
-        ColorAnimation { duration: Config.animSlow; easing.type: Config.easeEnter }
+        ColorAnimation {
+            duration: Config.animSlow
+            easing.type: Config.easeEnter
+        }
     }
 
     function batteryTextValue() {
-        if (!Config.showPercentage) return "\uf011";
-        if (!batteryReady) return "--";
+        if (!Config.showPercentage)
+            return "\uf011";
+        if (!batteryReady)
+            return "--";
         return `${Math.round(batteryPercentage * 100)}%`;
     }
 
     function batteryTextColor() {
-        if (!Config.showPercentage) return ThemeService.mdPrimary;
-        if (!batteryReady) return ThemeService.mdOnSurface;
-        if (battery.state === 1 || battery.state === 4) return ThemeService.mdCharging;
-        if (batteryPercentage <= 0.20) return ThemeService.mdError;
-        if (batteryPercentage <= 0.30) return ThemeService.mdWarning;
+        if (!Config.showPercentage)
+            return ThemeService.mdPrimary;
+        if (!batteryReady)
+            return ThemeService.mdOnSurface;
+        if (battery.state === 1 || battery.state === 4)
+            return ThemeService.mdCharging;
+        if (batteryPercentage <= 0.20)
+            return ThemeService.mdError;
+        if (batteryPercentage <= 0.30)
+            return ThemeService.mdWarning;
         return ThemeService.mdOnSurface;
     }
 
@@ -60,7 +77,10 @@ Rectangle {
         visible: opacity > 0
 
         Behavior on opacity {
-            NumberAnimation { duration: Config.animVeryFast; easing.type: Config.easeEnter }
+            NumberAnimation {
+                duration: Config.animVeryFast
+                easing.type: Config.easeEnter
+            }
         }
 
         HoverHandler {
@@ -77,10 +97,16 @@ Rectangle {
 
             text: root.batteryTextValue()
             color: root.batteryTextColor()
-            font { pixelSize: Config.typeXl; family: Config.fontFamily2 }
+            font {
+                pixelSize: Config.typeXl
+                family: Config.fontFamily2
+            }
 
             Behavior on color {
-                ColorAnimation { duration: Config.animNormal; easing.type: Config.easeEnter }
+                ColorAnimation {
+                    duration: Config.animNormal
+                    easing.type: Config.easeEnter
+                }
             }
         }
     }

@@ -19,7 +19,7 @@ Item {
         inlineReplySupported: true
         keepOnReload: true // keep it true while testing
 
-        onNotification: (notification) => {
+        onNotification: notification => {
             notification.tracked = true;
             root.currentNotification = notification;
             console.log("New Notification from:", notification.appName, "-", notification.summary);

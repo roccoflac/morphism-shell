@@ -133,5 +133,7 @@ Singleton {
     readonly property int notificationCriticalTimeout: 5000
 
     // -- VPN -- // not implemented yet (soon)
-    readonly property var vpn: ({ country: "CH" })
+    readonly property var vpn: ({
+            country: "CH"
+        })
 }

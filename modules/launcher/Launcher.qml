@@ -19,7 +19,10 @@ Rectangle {
     scale: opacity
 
     Behavior on opacity {
-        NumberAnimation { duration: Config.animSlow; easing.type: Config.easeEnter }
+        NumberAnimation {
+            duration: Config.animSlow
+            easing.type: Config.easeEnter
+        }
     }
 
     ColumnLayout {
@@ -27,6 +30,8 @@ Rectangle {
         anchors.fill: parent
         anchors.margins: Config.space200
 
-        Item { Layout.fillHeight: true }
+        Item {
+            Layout.fillHeight: true
+        }
     }
 }

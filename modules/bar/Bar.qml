@@ -34,7 +34,9 @@ Item {
 
     IslandPill {
         id: islandPill
-        anchors { horizontalCenter: parent.horizontalCenter }
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+        }
     }
 
     Row {

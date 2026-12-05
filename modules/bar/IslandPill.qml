@@ -25,21 +25,12 @@ Rectangle {
     readonly property real notiExpandedHeight: notiExpandColumn.implicitHeight + Config.pillPadding
     readonly property real idleHeight: Config.barHeight
 
-    implicitWidth:
-        islandExpanded ? islandExpandedWidth :
-        isNotificationExpanded  ? notiExpandedWidth :
-        isNotificationActive ? notiActiveWidth :
-        idleWidth
+    implicitWidth: islandExpanded ? islandExpandedWidth : isNotificationExpanded ? notiExpandedWidth : isNotificationActive ? notiActiveWidth : idleWidth
 
-    implicitHeight:
-        islandExpanded ? islandExpandedHeight :
-        isNotificationExpanded ? notiExpandedHeight :
-        idleHeight
+    implicitHeight: islandExpanded ? islandExpandedHeight : isNotificationExpanded ? notiExpandedHeight : idleHeight
 
     radius: Config.radiusXl
-    color: (clockHover.hovered || notiHover.hovered)
-           ? Qt.tint(ThemeService.mdSurface, Qt.alpha(ThemeService.mdOnSurface, 0.08))
-           : ThemeService.mdSurface
+    color: (clockHover.hovered || notiHover.hovered) ? Qt.tint(ThemeService.mdSurface, Qt.alpha(ThemeService.mdOnSurface, 0.08)) : ThemeService.mdSurface
     clip: true
 
     property bool activeNotification: NotificationService.currentNotification !== null
@@ -47,13 +38,22 @@ Rectangle {
     property bool notiExpanded: false
 
     Behavior on implicitWidth {
-        NumberAnimation { duration: Config.animSlow; easing.type: Config.easeEnter }
+        NumberAnimation {
+            duration: Config.animSlow
+            easing.type: Config.easeEnter
+        }
     }
     Behavior on implicitHeight {
-        NumberAnimation { duration: Config.animSlow; easing.type: Config.easeEnter }
+        NumberAnimation {
+            duration: Config.animSlow
+            easing.type: Config.easeEnter
+        }
     }
     Behavior on color {
-        ColorAnimation { duration: Config.animSlow; easing.type: Config.easeEnter }
+        ColorAnimation {
+            duration: Config.animSlow
+            easing.type: Config.easeEnter
+        }
     }
 
     Item {
@@ -73,11 +73,19 @@ Rectangle {
         }
 
         Behavior on opacity {
-            NumberAnimation { duration: Config.animVeryFast; easing.type: Config.easeEnter }
+            NumberAnimation {
+                duration: Config.animVeryFast
+                easing.type: Config.easeEnter
+            }
         }
 
-        HoverHandler { id: clockHover }
-        TapHandler { id: clockTap; onTapped: islandExpanded = !islandExpanded}
+        HoverHandler {
+            id: clockHover
+        }
+        TapHandler {
+            id: clockTap
+            onTapped: islandExpanded = !islandExpanded
+        }
 
         SystemClock {
             id: clock
@@ -86,13 +94,20 @@ Rectangle {
 
         Row {
             id: idleRow
-            anchors { centerIn: parent }
+            anchors {
+                centerIn: parent
+            }
 
             Text {
-                anchors { verticalCenter: parent.verticalCenter }
+                anchors {
+                    verticalCenter: parent.verticalCenter
+                }
                 text: clockHover.hovered ? Qt.formatDateTime(clock.date, "ddd, MMM d") : Qt.formatDateTime(clock.date, "hh:mm ap")
                 color: ThemeService.mdOnSurface
-                font { pixelSize: Config.typeXl; family: Config.fontFamily2 }
+                font {
+                    pixelSize: Config.typeXl
+                    family: Config.fontFamily2
+                }
             }
         }
     }
@@ -114,12 +129,17 @@ Rectangle {
         }
 
         Behavior on opacity {
-            NumberAnimation { duration: Config.animVeryFast; easing.type: Config.easeEnter }
+            NumberAnimation {
+                duration: Config.animVeryFast
+                easing.type: Config.easeEnter
+            }
         }
 
-        HoverHandler { id: notiHover }
+        HoverHandler {
+            id: notiHover
+        }
         TapHandler {
-            id: notiTap;
+            id: notiTap
             onTapped: root.notiExpanded = !root.notiExpanded
         }
 
@@ -127,8 +147,8 @@ Rectangle {
             acceptedButtons: Qt.RightButton
             onTapped: {
                 NotificationService.currentNotification.dismiss();
-                NotificationService.currentNotification = null
-                root.notiExpanded = false
+                NotificationService.currentNotification = null;
+                root.notiExpanded = false;
             }
         }
 
@@ -140,9 +160,14 @@ Rectangle {
             spacing: 10
 
             Text {
-                anchors { verticalCenter: parent.verticalCenter }
+                anchors {
+                    verticalCenter: parent.verticalCenter
+                }
                 text: NotificationService.currentNotification ? NotificationService.currentNotification.summary : ""
-                font { pixelSize: Config.typeXl; family: Config.fontFamily2 }
+                font {
+                    pixelSize: Config.typeXl
+                    family: Config.fontFamily2
+                }
                 color: ThemeService.mdOnSurface
             }
         }
@@ -165,12 +190,17 @@ Rectangle {
         }
 
         Behavior on opacity {
-            NumberAnimation { duration: Config.animVeryFast; easing.type: Config.easeEnter }
+            NumberAnimation {
+                duration: Config.animVeryFast
+                easing.type: Config.easeEnter
+            }
         }
 
-        HoverHandler { id: notiExpandedHover }
+        HoverHandler {
+            id: notiExpandedHover
+        }
         TapHandler {
-            id: notiExpandedTap;
+            id: notiExpandedTap
             onTapped: root.notiExpanded = !root.notiExpanded
         }
 
@@ -178,8 +208,8 @@ Rectangle {
             acceptedButtons: Qt.RightButton
             onTapped: {
                 NotificationService.currentNotification.dismiss();
-                NotificationService.currentNotification = null
-                root.notiExpanded = false
+                NotificationService.currentNotification = null;
+                root.notiExpanded = false;
             }
         }
 
@@ -193,7 +223,10 @@ Rectangle {
             Text { //
                 id: dummyText
                 text: "1\n2"
-                font { pixelSize: Config.typeXl; family: Config.fontFamily2 }
+                font {
+                    pixelSize: Config.typeXl
+                    family: Config.fontFamily2
+                }
                 visible: false
             }
 
@@ -226,7 +259,11 @@ Rectangle {
                     id: summaryText
                     width: 500
                     text: NotificationService.currentNotification ? NotificationService.currentNotification.summary : ""
-                    font { pixelSize: Config.typeXl; family: Config.fontFamily2; weight: 500 }
+                    font {
+                        pixelSize: Config.typeXl
+                        family: Config.fontFamily2
+                        weight: 500
+                    }
                     color: ThemeService.mdOnSurface
                     wrapMode: Text.WordWrap
                     maximumLineCount: 2
@@ -240,7 +277,10 @@ Rectangle {
                 id: bodyText
                 width: 500 // this is the max width it can be
                 text: NotificationService.currentNotification ? NotificationService.currentNotification.body : ""
-                font { pixelSize: Config.typeXl; family: Config.fontFamily2 }
+                font {
+                    pixelSize: Config.typeXl
+                    family: Config.fontFamily2
+                }
                 color: ThemeService.mdOnSurfaceVariant
                 wrapMode: Text.WordWrap
                 // textFormat: Text.RichText
